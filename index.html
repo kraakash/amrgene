@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAR - Assembled AMR Database</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #1abc9c;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --success-color: #27ae60;
+            --border-color: #dee2e6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1a2530);
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-icon {
+            background-color: var(--accent-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--accent-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content Styles */
+        main {
+            padding: 2.5rem 0;
+        }
+
+        .hero-section {
+            background: linear-gradient(to right, rgba(44, 62, 80, 0.9), rgba(26, 37, 48, 0.9)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 1.2rem 1.5rem;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .search-box button {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #2980b9;
+        }
+
+        /* Section Styles */
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Table Section */
+        .table-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: left;
+            padding: 1rem;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .btn-delete {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-view {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Recent Data Section */
+        .recent-data {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .recent-item {
+            background: #f8f9fa;
+            border-left: 4px solid var(--accent-color);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .recent-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .recent-item .date {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .recent-item .gene {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-submit:hover {
+            background-color: #16a085;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logos {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .logo-circle {
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-circle img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .footer-text {
+            flex: 1;
+            margin-left: 2rem;
+        }
+
+        .footer-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #b0b7c3;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero-section {
+                padding: 3rem 1rem;
+            }
+
+            .hero-section h2 {
+                font-size: 2rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+                border-radius: 12px;
+            }
+
+            .search-box input,
+            .search-box button {
+                width: 100%;
+                border-radius: 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .footer-text {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-section,
+            .form-section,
+            .recent-data {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            width: 80%;
+            max-width: 800px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            margin-bottom: 1rem;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--secondary-color);
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            color: var(--dark-color);
+            word-break: break-word;
+        }
+
+        .sequence-box {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 0.5rem;
+        }
+
+        /* Admin Styles */
+        .admin-only {
+            display: none;
+        }
+
+        body.is-admin .admin-only {
+            display: block;
+        }
+
+        /* Login Modal Specifics */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                <h1>AAR - Assembled AMR Database</h1>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#" class="active" id="browseLink">Browse</a></li>
+                    <li><a href="#" id="aboutLink">About</a></li>
+                    <li><a href="#">Download</a></li>
+                    <li><a href="#" id="loginBtn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- About Section (Hidden by default) -->
+        <section id="aboutSection" class="about-section"
+            style="display: none; padding: 3rem 0; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); margin: -2rem -2rem 2rem -2rem; border-radius: 12px;">
+            <div style="max-width: 1000px; margin: 0 auto; padding: 0 2rem;">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">
+                    About the AAD (Assembled AMR Database)</h2>
+
+                <div
+                    style="background: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div style="margin-bottom: 2rem;">
+                        <p style="line-height: 1.8; color: #2c3e50; text-align: justify;">
+                            Welcome to the <strong>Assembled AMR Database (AAD)</strong>, a bioinformatics-driven
+                            platform developed to support research, education, and awareness in the field of
+                            antimicrobial resistance (AMR). AMR represents one of the most serious global public health
+                            challenges, and accessible, well-curated genetic resources are critical for advancing
+                            research, surveillance, and informed decision-making. AAD was created as an initiative to
+                            systematically organize and present antimicrobial resistance gene information in a
+                            structured, searchable, and computationally accessible manner.
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <p style="line-height: 1.8; color: #2c3e50; text-align: justify;">
+                            The AAD platform has been designed and developed by <strong>Abhijoy Satpati
+                                (24MSB0076)</strong> and <strong>Aakash Kumar Sharma (24MCA0257)</strong> as part of an academic
+                            project undertaken at the <strong>Vellore Institute of Technology (VIT)</strong>. The
+                            database integrates principles of bioinformatics, database management, and cloud computing
+                            to provide both online and offline accessibility. The primary aim of the platform is to
+                            simplify the storage, retrieval, and exploration of AMR gene metadata for students,
+                            researchers, and academic institutions, particularly those working in resource-limited or
+                            low-connectivity environments.
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <p style="line-height: 1.8; color: #2c3e50; text-align: justify;">
+                            The AAD website enables users to search curated AMR gene records through a simple and
+                            intuitive interface. It has been created to reduce technical barriers associated with
+                            repetitive coding and manual data handling during AMR data curation. By offering a
+                            centralized academic resource, the platform supports learning, preliminary research, and
+                            conceptual exploration of antimicrobial resistance mechanisms. The database content is
+                            curated from publicly available and peer-reviewed sources, and every effort has been made to
+                            ensure accuracy, consistency, and transparency in data presentation.
+                        </p>
+                    </div>
+
+                    <div style="background: #ecf0f1; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Terms of Use</h3>
+                        <p style="line-height: 1.8; color: #2c3e50; text-align: justify;">
+                            AAD is intended strictly for academic, educational, and non-commercial research purposes.
+                            Users may freely explore, reference, and utilize the data provided on the platform for
+                            scholarly work, provided that appropriate citations are given to primary data sources.
+                            Unauthorized commercial usage, redistribution, or misrepresentation of the platform or its
+                            contents is discouraged. By accessing this website, users acknowledge that the database is
+                            part of an academic initiative and should not be used as a substitute for clinical
+                            diagnostics or professional medical decision-making.
+                        </p>
+                    </div>
+
+                    <div
+                        style="background: #fff3cd; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; border-left: 4px solid #ffc107;">
+                        <h3 style="color: #856404; margin-bottom: 1rem;">⚠️ Disclaimer</h3>
+                        <p style="line-height: 1.8; color: #856404; text-align: justify;">
+                            The information presented in the AAD platform is provided "as is," without any warranties,
+                            express or implied. While significant effort has been made to curate and validate the data,
+                            the developers do not guarantee completeness, absolute accuracy, or real-time updates. The
+                            data should be interpreted cautiously and verified independently before use in critical
+                            applications. AAD does not provide medical or therapeutic advice, and its contents must not
+                            be relied upon for clinical diagnosis or treatment decisions.
+                        </p>
+                    </div>
+
+                    <div
+                        style="background: #f8d7da; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; border-left: 4px solid #dc3545;">
+                        <h3 style="color: #721c24; margin-bottom: 1rem;">⚠️ Limitations of Liability</h3>
+                        <p style="line-height: 1.8; color: #721c24; text-align: justify;">
+                            The developers and affiliated institution shall not be held liable for any direct, indirect,
+                            incidental, or consequential damages arising from the use or misuse of the information
+                            available on this website. Any reliance placed on the data is strictly at the user's own
+                            risk. Users are encouraged to validate findings with authoritative databases and
+                            peer-reviewed literature.
+                        </p>
+                    </div>
+
+                    <div
+                        style="background: #d1ecf1; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #17a2b8;">
+                        <h3 style="color: #0c5460; margin-bottom: 1rem;">📋 Intellectual Property</h3>
+                        <p style="line-height: 1.8; color: #0c5460; text-align: justify;">
+                            At present, AAD is not patented or copyrighted, as it has been developed as an academic
+                            project under institutional guidelines. However, the developers intend to pursue formal
+                            intellectual property protection once the platform reaches full functional maturity and
+                            expanded feature integration. Until then, the project remains an open academic contribution
+                            aimed at supporting research advancement and educational outreach in antimicrobial
+                            resistance and bioinformatics.
+                        </p>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button class="btn btn-view" onclick="toggleAbout()" style="padding: 0.8rem 2rem;">← Back to
+                            Database</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content (Hidden when About is shown) -->
+        <div id="mainContent">
+            <!-- Hero Section with Search -->
+            <section class="hero-section">
+                <h2>Comprehensive Antimicrobial Resistance Database</h2>
+                <p>Explore curated data on AMR genes, pathogens, resistance mechanisms, and more from global sources.
+                </p>
+
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="globalSearch"
+                            placeholder="Search by pathogen, gene, drug class, or mechanism...">
+                        <button type="button"><i class="fas fa-search"></i> Search Database</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+                <!-- Table Section (Browse) -->
+                <div class="table-section">
+                    <h2 class="section-title">Browse AMR Gene Records</h2>
+
+                    <div class="search-section">
+                        <div class="form-grid"
+                            style="grid-template-columns: 1fr 1fr auto auto auto; margin-bottom: 1rem;">
+                            <input type="text" id="searchPathogen" placeholder="Search by Pathogen">
+                            <input type="text" id="searchGene" placeholder="Search by AMR Gene">
+                            <button class="btn btn-view" onclick="searchGenes()">Search</button>
+                            <button class="btn" onclick="clearSearch()"
+                                style="background-color: #95a5a6; color: white;">Clear</button>
+                            <button class="btn" id="viewFullTableBtn"
+                                style="background-color: #2c3e50; color: white;">View
+                                Full Table</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="genesTable">
+                            <thead>
+                                <tr>
+                                    <th>Pathogen</th>
+                                    <th>AMR Gene</th>
+                                    <th>Drug Class</th>
+                                    <th>Resistance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <button class="btn btn-view" onclick="loadMore()">Load More Records</button>
+                    </div>
+                </div>
+
+                <!-- Recent Data Section -->
+                <div class="recent-data">
+                    <h2 class="section-title">Recently Curated Data</h2>
+                    <p style="margin-bottom: 1.5rem; color: #6c757d;">New entries from the past 3 days</p>
+
+                    <div id="recentItems">
+                        <!-- Recent items will be populated by JavaScript -->
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <button class="btn btn-view" onclick="viewAllRecent()">View All Recent</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add New Gene Form -->
+            <div class="form-section admin-only">
+                <h2 class="section-title">Add New Gene to Database</h2>
+                <form id="geneForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="pathogen">Pathogen *</label>
+                            <input type="text" id="pathogen" placeholder="e.g., Escherichia coli" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ncbi_accession">NCBI Accession</label>
+                            <input type="text" id="ncbi_accession" placeholder="e.g., NC_000913">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amr_gene">AMR Gene *</label>
+                            <input type="text" id="amr_gene" placeholder="e.g., blaTEM-1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="drug_class">Drug Class</label>
+                            <input type="text" id="drug_class" placeholder="e.g., Beta-lactam">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="family">Family</label>
+                            <input type="text" id="family" placeholder="e.g., TEM">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="resistance">Resistance</label>
+                            <input type="text" id="resistance" placeholder="e.g., Ampicillin">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mechanism">Mechanism</label>
+                            <input type="text" id="mechanism" placeholder="e.g., Enzyme production">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pubmed_id">PubMed ID</label>
+                            <input type="text" id="pubmed_id" placeholder="e.g., 12345678">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="source_db">Source Database</label>
+                            <input type="text" id="source_db" placeholder="e.g., CARD, ARG-ANNOT">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="year_reported">Year Reported</label>
+                            <input type="number" id="year_reported" placeholder="e.g., 2023" min="1900" max="2025">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" placeholder="e.g., United States">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="curator">Curator</label>
+                            <input type="text" id="curator" placeholder="Your name or ID">
+                        </div>
+
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label for="protein_fasta_sequence">Protein FASTA Sequence</label>
+                            <textarea id="protein_fasta_sequence" placeholder="Enter FASTA sequence..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rp_reference">RP Reference</label>
+                            <input type="text" id="rp_reference" placeholder="Reference ID">
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <button type="submit" class="btn-submit"><i class="fas fa-plus-circle"></i> Add Gene to
+                            Database</button>
+                    </div>
+                </form>
+            </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logos">
+                    <div class="logo-circle">
+                        <!-- AWS Logo (placeholder) -->
+                        <i class="fab fa-aws" style="font-size: 2rem; color: #FF9900;"></i>
+                    </div>
+                    <div class="logo-circle">
+                        <!-- MySQL Logo (placeholder) -->
+                        <i class="fas fa-database" style="font-size: 2rem; color: #00758F;"></i>
+                    </div>
+                    <div class="logo-circle">
+                        <!-- VIT Logo (placeholder) -->
+                        <i class="fas fa-university" style="font-size: 2rem; color: #8B0000;"></i>
+                    </div>
+                </div>
+
+                <div class="footer-text">
+                    <h3>Powered by Advanced Technology</h3>
+                    <p>This database is hosted on AWS infrastructure with MySQL database management. Developed and
+                        maintained with support from Vellore Institute of Technology (VIT).</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 AAR - Assembled AMR Database. All rights reserved. | Data is for research purposes only.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- Gene Details Modal -->
+    <div id="geneModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Gene Details</h2>
+                <span class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="detail-grid" id="modalDetails">
+                    <!-- Details populated by JS -->
+                </div>
+                <div style="margin-top: 2rem;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Protein FASTA Sequence</h4>
+                    <div class="sequence-box" id="modalSequence"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+                <span class="close-btn" id="closeLogin">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    </div>
+    </div>
+
+    <!-- Full Table Modal -->
+    <div id="fullTableModal" class="modal">
+        <div class="modal-content"
+            style="max-width: 90%; width: 1200px; height: 80vh; display: flex; flex-direction: column;">
+            <div class="modal-header">
+                <h2>Full Database Records</h2>
+                <span class="close-btn" id="closeFullTable">&times;</span>
+            </div>
+            <div class="modal-body" style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+                <div class="search-bar" style="margin-bottom: 1rem;">
+                    <input type="text" id="fullTableSearch" placeholder="Search in full table..."
+                        style="width: 100%; padding: 0.8rem;">
+                </div>
+                <div class="table-container" style="flex: 1; overflow-y: auto;">
+                    <table id="fullGenesTable" style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th>Pathogen</th>
+                                <th>AMR Gene</th>
+                                <th>Drug Class</th>
+                                <th>Resistance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Janani 🎉</title>
+  <style>
+    :root {
+      --bg: #0f1724;
+      --accent: #ff6b6b;
+      --gold: #ffd166;
+      --white: #f8fafc;
+      --pink: #ff9fb1;
+      --light-pink: #ffe8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(180deg, #071025, #071a2a, #071025);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--gold);
+    }
+
+    p {
+      opacity: 0.9;
+      font-size: 1rem;
+      margin-bottom: 15px;
+    }
+
+    /* Cake */
+    .cake-container {
+      position: relative;
+      width: 280px;
+      margin: 20px auto;
+    }
+
+    .cake {
+      width: 100%;
+      transition: transform 0.5s;
+      cursor: pointer;
+    }
+
+    .cake:hover {
+      transform: scale(1.05);
+    }
+
+    /* Balloons */
+    .balloons {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .balloon {
+      width: 50px;
+      height: 60px;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -100px;
+      animation: float 15s infinite;
+    }
+
+    .balloon::after {
+      content: "";
+      width: 2px;
+      height: 30px;
+      background: #555;
+      position: absolute;
+      top: 60px;
+      left: 50%;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    /* Overlay for autoplay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--gold);
+      font-size: 1.5rem;
+      z-index: 9999;
+      text-align: center;
+      transition: opacity 0.5s ease;
+    }
+
+    .overlay button {
+      margin-top: 20px;
+      background: var(--gold);
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 1rem;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 209, 102, 0.4);
+      transition: 0.3s;
+    }
+
+    .overlay button:hover {
+      background: #ffe28a;
+      transform: scale(1.05);
+    }
+
+    /* Message bubbles */
+    .message-bubble {
+      position: fixed;
+      background: white;
+      border-radius: 15px;
+      padding: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      z-index: 1000;
+      font-size: 0.9rem;
+      color: #333;
+      animation: floatUp 4s forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px); opacity: 0; }
+    }
+
+    /* Hearts */
+    .heart {
+      position: fixed;
+      pointer-events: none;
+      width: 20px;
+      height: 20px;
+      opacity: 0;
+      z-index: 1000;
+      animation: floatHeart 5s forwards;
+      font-size: 20px;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(0); opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    footer {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.5rem; }
+      p { font-size: 0.9rem; }
+      .cake-container { width: 220px; }
+      .overlay { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Overlay to unlock audio -->
+  <div class="overlay" id="overlay">
+    🎉 Happy Birthday Janani 🎂<br>
+    <button id="startBtn">Tap to Start Celebration 🎶</button>
+  </div>
+
+  <div class="card">
+    <canvas id="confetti"></canvas>
+    <h1>🎂 Happy Birthday, Janani! 🎉</h1>
+    <p>Wishing you a day filled with love, laughter, and happiness!</p>
+
+    <div class="cake-container">
+      <div class="cake" id="cake">
+        <svg viewBox="0 0 200 180" width="200" height="180">
+          <rect x="30" y="150" width="140" height="30" rx="10" fill="#ffd166"/>
+          <rect x="20" y="100" width="160" height="50" rx="10" fill="#ff9fb1"/>
+          <rect x="30" y="70" width="140" height="40" rx="10" fill="#ffb8c6"/>
+          <rect x="40" y="50" width="120" height="30" rx="10" fill="#ffd1db"/>
+          <path d="M20 100 Q100 80 180 100" stroke="#fff6f9" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <rect x="70" y="30" width="8" height="25" rx="4" fill="#ffffff"/>
+          <rect x="96" y="30" width="8" height="25" rx="4" fill="#ffffff"/>
+          <rect x="122" y="30" width="8" height="25" rx="4" fill="#ffffff"/>
+          <ellipse cx="74" cy="20" rx="5" ry="8" fill="#ffd166"/>
+          <ellipse cx="100" cy="20" rx="5" ry="8" fill="#ffd166"/>
+          <ellipse cx="126" cy="20" rx="5" ry="8" fill="#ffd166"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="balloons">
+      <div class="balloon" style="left: 10%; background: #ff6b6b; animation-duration: 14s; animation-delay: 1s;"></div>
+      <div class="balloon" style="left: 25%; background: #6bf1ff; animation-duration: 12s; animation-delay: 3s;"></div>
+      <div class="balloon" style="left: 45%; background: #ffd166; animation-duration: 16s; animation-delay: 2s;"></div>
+      <div class="balloon" style="left: 70%; background: #9b5cff; animation-duration: 13s; animation-delay: 4s;"></div>
+      <div class="balloon" style="left: 85%; background: #b8ffb8; animation-duration: 15s; animation-delay: 5s;"></div>
+    </div>
+
+    <footer>Made with ❤️ for Janani — From your friend.</footer>
+
+    <audio id="birthdayAudio" loop preload="auto">
+      <source src="music.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const overlay = document.getElementById("overlay");
+    const startBtn = document.getElementById("startBtn");
+    const birthdayAudio = document.getElementById("birthdayAudio");
+
+    startBtn.addEventListener("click", () => {
+      birthdayAudio.play();
+      overlay.style.opacity = "0";
+      setTimeout(() => overlay.remove(), 600);
+      startConfetti();
+      showFloatingMessages();
+      createHearts();
+      createFireworks();
+    });
+
+    // Floating messages
+    function showFloatingMessages() {
+      const messages = ["Happy Birthday!", "Lots of love 💖", "Shine Bright ✨", "Stay Awesome!", "Enjoy your day!"];
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const msg = document.createElement('div');
+          msg.className = 'message-bubble';
+          msg.textContent = messages[Math.floor(Math.random() * messages.length)];
+          msg.style.left = Math.random() * 70 + 15 + '%';
+          msg.style.top = Math.random() * 40 + 30 + '%';
+          document.body.appendChild(msg);
+          setTimeout(() => msg.remove(), 4000);
+        }, i * 800);
+      }
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'heart';
+          heart.innerHTML = '❤️';
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 5000);
+        }, i * 300);
+      }
+    }
+
+    function createFireworks() {
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => createFirework(), i * 300);
+      }
+    }
+
+    function createFirework() {
+      const f = document.createElement('div');
+      f.className = 'firework';
+      f.style.position = 'fixed';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.top = Math.random() * 100 + '%';
+      f.style.width = '5px';
+      f.style.height = '5px';
+      f.style.borderRadius = '50%';
+      f.style.background = `hsl(${Math.random()*360},100%,50%)`;
+      f.style.zIndex = 999;
+      document.body.appendChild(f);
+      f.animate([{transform:'scale(1)',opacity:1},{transform:'scale(10)',opacity:0}],{duration:1000,fill:'forwards'});
+      setTimeout(() => f.remove(), 1000);
+    }
+
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const pieces = Array.from({ length: 100 }).map(() => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      size: Math.random() * 6 + 2,
+      speed: Math.random() * 2 + 1,
+      color: `hsl(${Math.random()*360},100%,50%)`
+    }));
+
+    function startConfetti() {
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        });
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.x += Math.sin(Date.now() * 0.001 * p.speed) * 0.5;
+          if (p.y > canvas.height) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+          }
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
